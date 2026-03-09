@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <title>金沢テンプレートLPサイト</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Shippori+Mincho:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="image/logo.svg" alt="金沢百番街" />
+      </div>
+    </header>
+
+    <div class="hero" id="hero-slider">
+      <div class="hero-txt">
+        <h1 id="hero-title" class="h-title"></h1>
+        <span id="hero-sub" class="h-sub"></span>
+      </div>
+    </div>
+
+    <div class="content">
+      <p id="concept-text" class="lead-p fade-in"></p>
+    </div>
+    <div id="design-highlights"></div>
+    <div id="renewal-section" class="renewal-wrap">
+      <div class="tab-nav">
+        <button
+          class="tab-btn active"
+          onclick="switchTab('tab1')"
+          style="--tab-color: #f7f4ed"
+        >
+          第一弾
+        </button>
+        <button
+          class="tab-btn"
+          onclick="switchTab('tab2')"
+          style="--tab-color: #f7f4ed"
+        >
+          第二弾
+        </button>
+        <button
+          class="tab-btn"
+          onclick="switchTab('tab3')"
+          style="--tab-color: #f7f4ed"
+        >
+          第三弾
+        </button>
+      </div>
+
+      <div
+        id="tab1"
+        class="tab-content active"
+        style="background-color: #f7f4ed"
+      >
+        <div class="tab-inner">
+          <div class="info-header">
+            <h2>オープン日：2026年3月14日（土）</h2>
+            <p>対象エリア：あんと内</p>
+          </div>
+
+          <!--<div class="map-box">
+            <p>改装マップイメージ図</p>
+          </div>-->
+
+          <div class="map-box">
+            <img src="image/floor_map.png" alt="改装マップ" />
+          </div>
+          <h3 class="shop-title">店舗一覧</h3>
+
+          <div class="shop-grid">
+            <div class="shop-card fade-in">
+              <div class="sc-head">
+                <div class="sc-logo-box">
+                  <img src="image/shop01_logo.jpg" alt="ロゴ" />
+                </div>
+                <span class="sc-name">歳時和菓子 越山甘清堂</span>
+              </div>
+              <img
+                src="image/shop01_image.jpg"
+                class="sc-img"
+                alt="店舗イメージ"
+              />
+              <p class="sc-desc">
+                テキスト入ります。テキスト入ります。テキスト入ります。
+              </p>
+
+              <div class="sc-benefit">
+                <h4 class="sc-benefit-title">〈オープン記念〉</h4>
+                <p class="sc-benefit-cond">
+                  2月28日までの期間、500円(税込)以上お買い上げの方に
+                </p>
+                <p class="sc-benefit-item">「そらの色」1袋プレゼント</p>
+                <p class="sc-benefit-note">
+                  ふんわり卵白とざらめ、寒天を使ったきめ細やかなやさしい口どけのお菓子。プレーン、イチゴ、ミントの3種類（日持ち
+                  30日）
+                </p>
+              </div>
+            </div>
+            <div class="shop-card fade-in">
+              <div class="sc-head">
+                <div class="sc-logo-box">
+                  <img src="image/shop01_logo.jpg" alt="ロゴ" />
+                </div>
+                <span class="sc-name">菓匠 高木屋</span>
+              </div>
+              <img
+                src="image/shop01_image.jpg"
+                class="sc-img"
+                alt="店舗イメージ"
+              />
+              <p class="sc-desc">
+                テキスト入ります。テキスト入ります。テキスト入ります。
+              </p>
+
+              <div class="sc-benefit">
+                <h4 class="sc-benefit-title">〈オープン記念〉</h4>
+                <p class="sc-benefit-cond">
+                  2月28日までの期間、500円(税込)以上お買い上げの方に
+                </p>
+                <p class="sc-benefit-item">「そらの色」1袋プレゼント</p>
+                <p class="sc-benefit-note">
+                  ふんわり卵白とざらめ、寒天を使ったきめ細やかなやさしい口どけのお菓子。プレーン、イチゴ、ミントの3種類（日持ち
+                  30日）
+                </p>
+              </div>
+            </div>
+            <div class="shop-card fade-in">
+              <div class="sc-head">
+                <div class="sc-logo-box">
+                  <img src="image/shop01_logo.jpg" alt="ロゴ" />
+                </div>
+                <span class="sc-name">清香室町</span>
+              </div>
+              <img
+                src="image/shop01_image.jpg"
+                class="sc-img"
+                alt="店舗イメージ"
+              />
+              <p class="sc-desc">
+                テキスト入ります。テキスト入ります。テキスト入ります。
+              </p>
+
+              <div class="sc-benefit">
+                <h4 class="sc-benefit-title">〈オープン記念〉</h4>
+                <p class="sc-benefit-cond">
+                  2月28日までの期間、500円(税込)以上お買い上げの方に
+                </p>
+                <p class="sc-benefit-item">「そらの色」1袋プレゼント</p>
+                <p class="sc-benefit-note">
+                  ふんわり卵白とざらめ、寒天を使ったきめ細やかなやさしい口どけのお菓子。プレーン、イチゴ、ミントの3種類（日持ち
+                  30日）
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="tab2" class="tab-content" style="background-color: #f7f4ed">
+        <div class="tab-inner">
+          <div class="info-header">
+            <h2>オープン日：2026年 〇月〇日（Coming Soon）</h2>
+            <p>対象エリア：あんと内</p>
+          </div>
+          <div class="map-box"><p>改装マップイメージ図</p></div>
+          <h3 class="shop-title">店舗一覧</h3>
+          <div class="shop-grid">
+            <div class="shop-card">
+              <div class="sc-head">
+                <div class="sc-logo-box">
+                  <img src="image/shop01_logo.jpg" alt="ロゴ" />
+                </div>
+                <span class="sc-name">歳時和菓子 越山甘清堂</span>
+              </div>
+              <img
+                src="image/shop01_image.jpg"
+                class="sc-img"
+                alt="店舗イメージ"
+              />
+              <p class="sc-desc">
+                テキスト入ります。テキスト入ります。テキスト入ります。
+              </p>
+            </div>
+            <div class="shop-card fade-in">
+              <div class="sc-head">
+                <div class="sc-logo-box">
+                  <img src="image/shop01_logo.jpg" alt="ロゴ" />
+                </div>
+                <span class="sc-name">歳時和菓子 越山甘清堂</span>
+              </div>
+              <img
+                src="image/shop01_image.jpg"
+                class="sc-img"
+                alt="店舗イメージ"
+              />
+              <p class="sc-desc">
+                テキスト入ります。テキスト入ります。テキスト入ります。
+              </p>
+            </div>
+            <div class="shop-card fade-in">
+              <div class="sc-head">
+                <div class="sc-logo-box">
+                  <img src="image/shop01_logo.jpg" alt="ロゴ" />
+                </div>
+                <span class="sc-name">歳時和菓子 越山甘清堂</span>
+              </div>
+              <img
+                src="image/shop01_image.jpg"
+                class="sc-img"
+                alt="店舗イメージ"
+              />
+              <p class="sc-desc">
+                テキスト入ります。テキスト入ります。テキスト入ります。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab3" class="tab-content" style="background-color: #f7f4ed">
+        <div class="tab-inner">
+          <div class="info-header">
+            <h2>オープン日：2026年 〇月〇日（Coming Soon）</h2>
+            <p>対象エリア：あんと内</p>
+          </div>
+          <div class="map-box"><p>改装マップイメージ図</p></div>
+          <p>coming soon</p>
+
+          <!--<h3 class="shop-title">店舗一覧</h3>
+                <div class="shop-grid">
+                    <div class="shop-card">
+                        <div class="sc-head"><span class="sc-logo">LOGO</span><span class="sc-name">店舗名</span></div>
+                        <div class="sc-img"></div>
+                        <p class="sc-desc">第3弾の店舗情報が入ります。</p>
+                    </div>
+                </div>-->
+        </div>
+      </div>
+    </div>
+    <footer class="footer-sec">
+      <div class="footer-logo">
+        <img src="image/logo.svg" alt="金沢百番街" />
+      </div>
+
+      <div class="footer-sns">
+        <a href="#"><img src="image/ico-instagram.png" alt="Instagram" /></a>
+        <a href="#"><img src="image/ico-facebook.png" alt="Facebook" /></a>
+        <a href="#"><img src="image/ico-line.png" alt="LINE" /></a>
+      </div>
+
+      <div class="footer-info">
+        <p>〒920-0858　金沢市木ノ新保町1-1</p>
+        <p>TEL：076-260-3700(代)(9：00～18：00)</p>
+        <p>FAX：076-260-3711</p>
+        <p>お忘れ物センター　TEL：076-260-3710</p>
+      </div>
+
+      <div class="copyright">
+        &copy; Kanazawa 100bangai. All rights reserved.
+      </div>
+    </footer>
+
+    <!--<div style="height: 100px;"></div>-->
+
+    <!--<div class="book-bar">
+        <span>THE SANCTUARY KYOTO</span>
+        <a href="#" class="book-btn">RESERVE YOUR STAY</a>
+    </div>-->
+
+    <div id="modal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-close" onclick="closeModal()">×</div>
+        <img
+          id="modal-img"
+          src=""
+          class="modal-img"
+          onclick="closeModal()"
+          style="cursor: pointer"
+        />
+        <div class="modal-body">
+          <h2 id="modal-title" class="modal-title"></h2>
+          <p id="modal-desc" class="modal-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ===================================================
+           ★設定エリア
+           この config の中身を書き換えるだけでサイトの内容が反映されます。
+           =================================================== */
+      const config = {
+        // サイト左上のロゴ名
+        name: "THE SANCTUARY",
+
+        // トップのヒーローエリアの文字
+        hero: {
+          title: "金沢城石垣・加賀五彩・金箔を纏った",
+          sub: "新たな「金沢の玄関口へ」",
+        },
+
+        // 導入のコンセプト文章（<br>で改行できます）
+        concept: `<span class="c-label">デザインコンセプト</span><br><span class="c-title">伝統と土地の記憶を編む</span>`,
+
+        highlights: [
+          {
+            title: "石垣の意匠による重厚感",
+            desc: "柱には金沢城の石垣をモチーフにした意匠を採用。<br>和紙と金箔の華やかさを、歴史の重みがしっかりと支える<br>金沢らしい「静と動」の対比を演出しました。",
+            img: "image/concept1.jpg",
+          },
+          {
+            title: "加賀五彩×和紙の柔和な色彩",
+            desc: "加賀友禅の基調となる「加賀五彩（藍・臙脂・黄土・草・古代紫）」を職人の手仕事による和紙で表現。<br>和紙特有の繊維が光を優しく拡散させ、空間に温もりをもたらします。",
+            img: "image/concept2.jpg",
+          },
+          {
+            title: "金箔が描く<br>「中心からの広がり」と「土地の記憶」",
+            desc: "和紙の上には、金沢が世界に誇る金箔を贅沢に使用。<br>【広がり】<br>中心から外へと波及する意匠は、金沢の分かが次世代へ、そして世界へと広がっていく願いを込めています。<br>【地形の投影】<br>金箔の繊細なラインで、金沢や能登の豊かな地形を表現。お客様が歩くたびに、この石川の地形を再発見できるストーリー性のあるデザインとなっています。",
+            img: "image/concept1.jpg",
+          },
+          {
+            title: "店名サインへの英文字表記",
+            desc: "店名サインや什器腰には英文字表記を記載し、海外のお客様へのおもてなしを強化します。",
+            img: "image/concept2.jpg",
+          },
+        ],
+      };
+
+      // ★スライダー画像の最大枚数（imageフォルダの main1.jpg, main2.jpg ... を読み込みます）
+      const MAX_HERO_IMAGES = 1;
+
+      // ★リスト画像の最大枚数（imageフォルダの image1.jpg, image2.jpg ... を読み込みます）
+      const MAX_ROOM_IMAGES = 18;
+
+      /* ===================================================
+           ここから下のコードは変更しないでください（動作ロジック）
+           =================================================== */
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        function splitTextToSpans(text, delayOffset = 0) {
+          return text
+            .split("")
+            .map((char, index) => {
+              if (char === " " || char === "　") return char; // スペースはそのまま
+              const delay = delayOffset + index * 0.05; // 1文字につき0.05秒ズラす
+              return `<span class="char" style="animation-delay: ${delay}s">${char}</span>`;
+            })
+            .join("");
+        }
+        //document.getElementById('brand').textContent = config.name;
+        document.getElementById("hero-title").innerHTML = splitTextToSpans(
+          config.hero.title,
+          0.2,
+        );
+        document.getElementById("hero-sub").innerHTML = splitTextToSpans(
+          config.hero.sub,
+          0.8,
+        );
+        document.getElementById("concept-text").innerHTML = config.concept;
+
+        // 1. ヒーロースライダー画像の動的生成
+        const heroContainer = document.getElementById("hero-slider");
+        let heroImageCount = 0;
+        for (let i = 1; i <= MAX_HERO_IMAGES; i++) {
+          const exists = await checkAndRenderHeroImage(i, heroContainer);
+          if (exists) heroImageCount++;
+        }
+        if (heroImageCount > 0) {
+          heroContainer.querySelector(".slide").classList.add("active");
+        }
+
+        // ...concept-text の設定の後あたり...
+
+        // ★新設: ハイライトセクションの生成
+        const highlightContainer = document.getElementById("design-highlights");
+        config.highlights.forEach((data) => {
+          const section = document.createElement("div");
+
+          // ▼▼▼ 現在のデザイン（フル幅）をコメントアウトして残す ▼▼▼
+          /*section.className = "highlight-sec fade-in";
+          section.innerHTML = `
+        <div class="hl-bg" style="background-image: url('${data.img}')"></div>
+        <div class="hl-overlay"></div>
+        <div class="hl-content">
+            <h3 class="hl-title">${data.title}</h3>
+            <p class="hl-desc">${data.desc}</p>
+        </div>
+    `;*/
+
+          // ▼▼▼ 新しいデザイン（2カラム）のコードを追加 ▼▼▼
+          section.className = "highlight-2col fade-in";
+          section.innerHTML = `
+        <div class="hl-img-box">
+            <img src="${data.img}" alt="コンセプト画像">
+        </div>
+        <div class="hl-text-box">
+            <h3 class="hl-title-2col">${data.title}</h3>
+            <p class="hl-desc-2col">${data.desc}</p>
+        </div>
+    `;
+          highlightContainer.appendChild(section);
+        });
+
+        // ...2. 部屋画像の動的生成...
+        // スライダーロジック
+        const slides = document.querySelectorAll(".slide");
+        if (slides.length > 1) {
+          let current = 0;
+          setInterval(() => {
+            slides[current].classList.remove("active");
+            current = (current + 1) % slides.length;
+            slides[current].classList.add("active");
+          }, 3000);
+        }
+
+        // Scroll Animation Observer
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) e.target.classList.add("active");
+            });
+          },
+          { threshold: 0.1 },
+        );
+        document
+          .querySelectorAll(".fade-in")
+          .forEach((el) => observer.observe(el));
+
+        // パララックス開始
+        initParallax();
+      });
+
+      // 画像存在チェック
+      function imageExists(src) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(true);
+          img.onerror = () => resolve(false);
+          img.src = src;
+        });
+      }
+
+      // ヒーロー画像のレンダリング（既存維持）
+      async function checkAndRenderHeroImage(index, container) {
+        const imgPath = `image/main_image.png`;
+        const exists = await imageExists(imgPath);
+        if (exists) {
+          const div = document.createElement("div");
+          div.className = "slide";
+          div.style.backgroundImage = `url('${imgPath}')`;
+          container.insertBefore(div, container.querySelector(".hero-txt"));
+          return true;
+        }
+        return false;
+      }
+
+      // 部屋画像のHTML生成（HTML文字列を返すように変更）
+      async function checkAndGetRoomHtml(index) {
+        const imgPath = `image/image${index}.jpg`;
+        const exists = await imageExists(imgPath);
+
+        if (exists) {
+          const dataIndex = index - 1;
+          const name = config.textData[dataIndex]
+            ? config.textData[dataIndex].name
+            : `Room Type ${index}`;
+          const desc = config.textData[dataIndex]
+            ? config.textData[dataIndex].desc
+            : `上質な安らぎを提供する特別な客室。洗練されたインテリアと心地よい静寂が、旅の疲れを癒やします。`;
+          const safeName = name.replace(/'/g, "\\'");
+          const safeDesc = desc.replace(/'/g, "\\'").replace(/\n/g, "");
+
+          return `
+                    <div class="room-item fade-in">
+                        <div class="r-img-wrap">
+                            <img src="${imgPath}" class="r-img parallax-target">
+                        </div>
+                        <div class="r-info">
+                            <h2 class="r-name">${name}</h2>
+                            <a href="javascript:void(0)" class="btn" onclick="openModal('${safeName}', '${safeDesc}', '${imgPath}')">VIEW ROOM</a>
+                        </div>
+                    </div>
+                `;
+        }
+        return null;
+      }
+
+      // モーダル操作関数
+      function openModal(title, desc, imgSrc) {
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-desc").innerHTML = desc;
+        document.getElementById("modal-img").src = imgSrc;
+        document.getElementById("modal").classList.add("active");
+      }
+      function closeModal() {
+        document.getElementById("modal").classList.remove("active");
+      }
+      document.getElementById("modal").addEventListener("click", function (e) {
+        if (e.target === this) closeModal();
+      });
+
+      // パララックスエフェクト関数
+      function initParallax() {
+        const targets = document.getElementsByClassName("parallax-target");
+        window.addEventListener("scroll", () => {
+          const windowHeight = window.innerHeight;
+          for (let i = 0; i < targets.length; i++) {
+            const rect = targets[i].parentElement.getBoundingClientRect();
+            if (rect.top < windowHeight && rect.bottom > 0) {
+              const speed = 0.15;
+              const offset =
+                (windowHeight / 2 - (rect.top + rect.height / 2)) * speed;
+              targets[i].style.transform = `translateY(${offset}px) scale(1.1)`;
+            }
+          }
+        });
+      }
+
+      function switchTab(tabId) {
+        // 1. すべてのタブボタンから active クラスを外す
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+
+        const clickedBtn = event.target;
+        clickedBtn.classList.add("active");
+
+        // 3. すべてのコンテンツを隠す
+        document.querySelectorAll(".tab-content").forEach((content) => {
+          content.classList.remove("active");
+        });
+
+        // 4. 指定されたIDのコンテンツだけ表示する
+        document.getElementById(tabId).classList.add("active");
+      }
+    </script>
+  </body>
+</html>

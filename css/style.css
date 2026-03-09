@@ -1,0 +1,675 @@
+       @charset "UTF-8";
+
+       :root {
+            /* ★ここを変更: サイト全体の色設定 */
+            --text: #2c2c2c; /* 文字色 */
+            --bg: #f9f8f6;   /* 背景色 */
+            --gold: #bfa37e; /* アクセントカラー（金） */
+        }
+        body {
+            margin: 0; background: var(--bg); color: var(--text);
+            font-family: 'Shippori Mincho', 'Cinzel', serif;
+            overflow-x: hidden;
+        }
+
+        /* フェードイン */
+        .fade-in { opacity: 0; transform: translateY(20px); transition: 1.5s ease; }
+        .fade-in.active { opacity: 1; transform: translateY(0); }
+
+        /* ヘッダー */
+        header {
+            position: absolute; 
+            top: 0; 
+            width: 100%;
+            z-index: 100;
+            padding: 2rem 4rem; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            color: #fff; 
+            box-sizing: border-box;
+        }
+        .logo { font-size: 1.8rem; letter-spacing: 0.2em; font-family: 'Cinzel', serif; }
+        .logo img {height: 3rem; width: auto;}
+
+        /* ヒーロー（スライダー） */
+        .hero {
+            height: 100vh; position: relative; overflow: hidden; background: #111;
+        }
+        /*
+        .slide {
+            position: absolute; inset: 0; background-size: cover; background-position: center;
+            opacity: 0; transform: scale(1.1); transition: transform 6s linear, opacity 2s ease;
+        }
+        .slide.active { opacity: 1; transform: scale(1); }*/
+        
+        /* ▼ 変更後：ふわっとフェードインするシネマティックアニメーション */
+.slide {
+    position: absolute; 
+    inset: 0; 
+    background-size: cover; 
+    background-position: center;
+    opacity: 0;
+    
+    /* 3秒かけてアニメーションを実行（ forwards で終わった状態をキープ ） */
+    animation: mainImageFade 3s ease-in-out forwards;
+}
+
+/* アニメーションの具体的な動き */
+@keyframes mainImageFade {
+    0% {
+        opacity: 0;
+        transform: scale(1.05); /* 最初はほんの少し拡大しておく */
+        filter: blur(10px);     /* 最初は強めにボカす */
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);    /* ピタッと元のサイズに収まる */
+        filter: blur(0);        /* ボカシが消えてくっきり見える */
+    }
+}
+        .hero-txt {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            text-align: center; color: #fff; z-index: 10; width: 100%;
+        }
+        .h-title { 
+            font-size: 2rem; 
+            margin: 0; 
+            letter-spacing: 0.1em; 
+            font-weight: 400; 
+            text-shadow: 0 0 20px rgba(0,0,0,0.5); 
+            line-height: 1.5; 
+            text-shadow: 0 0 5px rgba(0,0,0,0.9), 0 0 15px rgba(0,0,0,0.9), 0 0 40px rgba(0,0,0,0.8); 
+        }
+        .h-sub { 
+            font-size: 3rem;
+            margin-top: 1rem; 
+            letter-spacing: 0.1em; 
+            display: block; 
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(0,0,0,0.9), 0 0 15px rgba(0,0,0,0.9), 0 0 40px rgba(0,0,0,0.8);
+        
+        }
+
+        /* コンテンツ */
+        .content { max-width: 1000px; margin: 0 auto; padding: 5rem 2rem 3rem; text-align: center; }
+        .lead-p { font-size: 1.5rem; line-height: 2.5; margin-bottom: 3rem; color: #555; }
+        .c-label {
+                font-size: 0.9rem;
+                letter-spacing: 0.2em;
+                color: #bfa37e;
+                display: block;
+                margin-bottom: -3.5rem;
+                font-family: sans-serif;
+                }
+
+/* 大きい文字（伝統と土地の...） */
+.c-title {
+    font-size: 2.5rem;        /* メインなので大きく */
+    color: #2c2c2c;           /* 濃い黒でくっきりと */
+    font-family: 'Shippori Mincho', serif; /* 明朝体で和の雰囲気 */
+    line-height: 1.4;         /* 行間は詰め気味に */
+    display: block;
+    font-weight: 500;
+}
+
+/* スマホ用の調整（画面が狭いとき用） */
+@media (max-width: 768px) {
+    .c-title { font-size: 1.8rem; } /* スマホでは少し控えめに */
+}
+        
+        /* 部屋紹介（縦並び） */
+        .room-sec { padding: 5rem 0; }
+        .room-item { margin-bottom: 8rem; position: relative; width: 100%; }
+        
+        /* パララックス用コンテナ */
+        .r-img-wrap {
+            width: 100%; height: 70vh; overflow: hidden; position: relative;
+        }
+        /* 画像（パララックス適用） */
+        .r-img {
+            width: 100%; height: 120%; /* パララックス用に少し高さを確保 */
+            object-fit: cover; display: block;
+            position: absolute; top: -10%; left: 0;
+            transition: transform 0.1s linear; /* スクロール追従 */
+            will-change: transform;
+        }
+
+        .r-info {
+            background: #fff; padding: 3rem; max-width: 500px; margin: 0 auto;
+            position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            text-align: center; margin-top: -5rem; z-index: 2; /* 画像に被せる */
+        }
+        .r-name { font-family: 'Cinzel', serif; font-size: 2rem; margin-bottom: 0.5rem; color: #111; }
+        
+        .btn {
+            display: inline-block; border-bottom: 1px solid var(--text); padding-bottom: 5px;
+            margin-top: 1.5rem; text-decoration: none; color: var(--text); letter-spacing: 0.1em;
+            cursor: pointer; transition: 0.3s;
+        }
+        .btn:hover { opacity: 0.6; }
+
+        /* モーダルウィンドウ */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-content {
+            background: #fff; width: 90%; max-width: 800px; max-height: 90vh;
+            display: flex; flex-direction: column; overflow: hidden; position: relative;
+            transform: translateY(20px); transition: transform 0.4s ease;
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        
+        .modal-img {
+            width: 100%; height: 50vh; object-fit: cover; display: block;
+        }
+        .modal-body {
+            padding: 3rem; overflow-y: auto; text-align: center;
+        }
+        .modal-title { font-family: 'Cinzel', serif; font-size: 2rem; margin: 0 0 1.5rem; }
+        .modal-desc { line-height: 2; color: #555; font-size: 1rem; text-align: left; }
+        
+        .modal-close {
+            position: absolute; top: 1rem; right: 1rem; color: #fff; background: rgba(0,0,0,0.5);
+            width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            cursor: pointer; font-family: sans-serif; font-size: 1.2rem; transition: 0.3s; z-index: 10;
+        }
+        .modal-close:hover { background: #000; }
+
+        /* 事業概要 */
+        .business-overview {
+            background: #1a1a1a; color: #fff; padding: 5rem 2rem; text-align: center;
+            letter-spacing: 0.1em;
+        }
+        .bo-title { font-family: 'Cinzel', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 2rem; }
+        .bo-info p { margin: 0.8rem 0; font-size: 0.9rem; color: #ccc; }
+        .bo-mail { color: #fff; text-decoration: none; border-bottom: 1px solid #555; padding-bottom: 2px; }
+
+        /* 予約バー */
+        .book-bar {
+            position: fixed; bottom: 0; width: 100%; background: #fff; border-top: 1px solid #eee;
+            padding: 1.5rem; text-align: center; z-index: 50; display: flex; justify-content: center; gap: 2rem;
+            align-items: center; font-family: sans-serif; font-size: 0.8rem; letter-spacing: 0.1em;
+            box-sizing: border-box;
+        }
+        .book-btn { background: #111; color: #fff; padding: 1rem 3rem; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            header { padding: 1.5rem; }
+            .logo { font-size: 1.4rem; }
+            .h-title { font-size: 2.5rem; }
+            .h-sub { font-size: 0.7rem; }
+            .r-img-wrap { height: 50vh; }
+            .r-info { width: 85%; padding: 2rem; margin-top: -3rem; }
+            .book-bar { flex-direction: column; gap: 1rem; padding: 1rem; }
+            .modal-body { padding: 2rem; }
+            .modal-img { height: 40vh; }
+        }
+
+        /* === 新設: デザインハイライト（石垣のセクション） === */
+.highlight-sec {
+    position: relative;
+    width: 100%;
+    height: 60vh; /* 高さはお好みで調整（画面の60%） */
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* 背景画像 */
+.hl-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    transition: transform 0.5s ease-out; /* ちょっとした動き用 */
+}
+
+/* 黒いフィルター（文字を読みやすくする） */
+.hl-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4); /* 0.4の濃さで暗くする */
+    z-index: 2;
+}
+
+/* 文字エリア */
+.hl-content {
+    position: relative;
+    z-index: 3;
+    padding: 2rem;
+    max-width: 800px;
+}
+
+.hl-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    text-shadow: 0 0 15px rgba(0,0,0,0.8);
+    border-bottom: 1px solid rgba(255,255,255,0.5); /* 下線 */
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.hl-desc {
+    font-size: 1.4rem;
+    line-height: 2.2;
+    font-weight: 400;
+    text-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+    .highlight-sec { height: auto; padding: 4rem 0; }
+    .hl-title { font-size: 1.5rem; }
+    .hl-desc { font-size: 0.9rem; text-align: left; padding: 0 1rem; }
+}
+
+/* === リニューアル情報セクション === */
+.renewal-wrap {
+    width: 100%;
+    margin-bottom: 5rem;
+    margin-top: 3vw;
+}
+
+/* タブボタンエリア */
+.tab-nav {
+    display: flex;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 1.5rem;
+    border: none;
+    font-size: 1.2rem;
+    font-family: 'Shippori Mincho', serif;
+    cursor: pointer;
+    background: #f0f0f0; /* 非アクティブ時の色 */
+    transition: 0.3s;
+    opacity: 0.7;
+}
+
+.tab-btn.active {
+    background: #f7f4ed; 
+    opacity: 1;
+    font-weight: bold;
+}
+
+/* タブの中身エリア */
+.tab-content {
+    display: none; /* デフォルトは非表示 */
+    padding: 4rem 2rem;
+    text-align: center;
+    /* ↓背景色はHTML側の style="background-color:..." で指定される想定 */
+}
+
+.tab-content.active {
+    display: block; /* activeがつくと表示 */
+    animation: fadeInTab 0.5s ease;
+}
+
+@keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tab-inner { max-width: 1200px; margin: 0 auto; }
+
+/* 情報ヘッダー */
+.info-header h2 { font-size: 1.8rem; margin: 0 0 0.5rem; color: #333; }
+.info-header p { font-size: 1.2rem; color: #555; }
+
+/* マップエリア */
+/*.map-box {
+    background: #ddd;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 3rem 0;
+    font-size: 1.5rem;
+    color: #666;
+}*/
+
+.map-box {
+    margin: 3rem 0;
+    text-align: center;
+}
+
+.map-box img {
+    width: 100%;           /* スマホ等で画面幅に合わせて縮小させる */
+    max-width: 1200px;      /* パソコンで見たときに大きくなりすぎないように制限 */
+    height: auto;          /* 縦横比をキープ */
+    display: block;
+    margin: 0 auto;        /* 画像を真ん中に配置 */
+    /* boxShadow: 0 5px 15px rgba(0,0,0,0.05);  ←もし画像に薄い影をつけたい場合はこのコメントを外してください */
+}
+
+/* 店舗一覧 */
+.shop-title { font-size: 1.5rem; margin-bottom: 2rem; color: #333; }
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 自動で列数を調整 */
+    gap: 20px;
+}
+
+/* 店舗カード */
+.shop-card {
+    background: rgb(255, 250, 243); /* 水色のカード背景 */
+    padding: 1.5rem;
+    text-align: left;
+}
+
+.sc-head {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    background: #ffffff;
+    padding: 0.5rem;
+}
+.sc-logo { font-weight: bold; margin-right: 1rem; color: #555; }
+.sc-name { font-weight: bold; font-size: 1.1rem; }
+
+.sc-img {
+    width: 100%;
+    height: 180px;
+    background: #ccc; /* 画像プレースホルダー */
+    margin-bottom: 1rem;
+}
+
+.sc-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+    .tab-btn { padding: 1rem; font-size: 1rem; }
+    .sc-img { height: 150px; }
+    
+    .shop-grid {
+        grid-template-columns: 1fr; /* スマホでは1列にする */
+    }
+}
+
+/* === 新フッターデザイン === */
+.footer-sec {
+    background-color: #f7f4ed; /* 優しいベージュ背景 */
+    padding-top: 5rem;
+    text-align: center;
+    color: #333;
+    font-family: "Shippori Mincho", serif;
+}
+
+/* フッターロゴ */
+.footer-logo img {
+    height: 50px; /* ロゴの大きさ */
+    width: auto;
+    margin-bottom: 2rem;
+    
+    /* ★重要: ロゴが白で作られている場合、これで黒色に変換します */
+    /* 元々黒いロゴならこの行は不要ですが、念のため入れておきます */
+    filter: brightness(0); 
+}
+
+/* SNSアイコン */
+.footer-sns {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem; /* アイコン同士の間隔 */
+    margin-bottom: 2.5rem;
+}
+
+.footer-sns a {
+    display: block;
+    transition: opacity 0.3s;
+}
+.footer-sns a:hover { opacity: 0.7; }
+
+.footer-sns img {
+    width: 40px; /* アイコンサイズ */
+    height: 40px;
+}
+
+/* テキスト情報 */
+.footer-info {
+    margin-bottom: 4rem;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+}
+.footer-info p {
+    margin: 0.5rem 0;
+}
+
+
+.copyright {
+    background-color: #bf404c; 
+    color: #fff;
+    padding: 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    font-family: sans-serif; 
+}
+
+
+.sc-logo-box {
+    width: 90px;       
+    height: 90px;      
+    background: #fff;  
+    margin-right: 1rem;
+    display: flex;     
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee; 
+    flex-shrink: 0;    
+}
+
+
+.sc-logo-box img {
+    width: 100%; 
+    height: 100%;
+    object-fit: contain; 
+    display: block;
+}
+
+
+.sc-img {
+    width: 100%;
+    height: 200px;     
+    object-fit: cover; 
+    display: block;    
+    margin-bottom: 1rem;
+    background: none;  
+}
+
+
+.sc-benefit {
+    margin-top: 1.5rem;       
+    padding-top: 1rem;
+    border-top: 1px dashed #eee; 
+    text-align: center;       
+}
+
+
+.sc-benefit-title {
+    font-size: 0.9rem;
+    color: #a65e5e;          
+    font-weight: bold;
+    margin: 0 0 0.8rem 0;
+    display: flex;            
+    align-items: center;     
+    justify-content: center;  
+    gap: 10px;                
+}
+
+
+.sc-benefit-title::before,
+.sc-benefit-title::after {
+    content: "";
+    height: 1px;              
+    background: #a65e5e;      
+    flex-grow: 1;             
+    max-width: 30px;          
+}
+
+
+.sc-benefit-cond {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #444;
+    margin: 0 0 0.5rem 0;
+}
+
+
+.sc-benefit-item {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #bf404c;        
+    margin: 0 0 0.8rem 0;
+}
+
+.sc-benefit-note {
+    font-size: 0.75rem;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+    text-align: left; 
+}
+
+/* === メインビジュアルテキストアニメーション === */
+
+.char {
+    display: inline-block; 
+    opacity: 0; 
+    animation: cinematicFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cinematicFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98); 
+        filter: blur(4px); 
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1); 
+        filter: blur(0); 
+    }
+}
+
+/* === 店舗カードのフェードイン遅延設定（左から順に） === */
+
+/* 1番目のカードは遅れなし（すぐに表示） */
+.shop-grid .shop-card:nth-child(1) { transition-delay: 0s; }
+
+/* 2番目のカードは0.15秒遅れて表示 */
+.shop-grid .shop-card:nth-child(2) { transition-delay: 0.15s; }
+
+/* 3番目のカードは0.3秒遅れて表示 */
+.shop-grid .shop-card:nth-child(3) { transition-delay: 0.3s; }
+
+/* 4番目のカードは0.45秒遅れて表示 */
+.shop-grid .shop-card:nth-child(4) { transition-delay: 0.45s; }
+
+/* 5番目のカードは0.6秒遅れて表示 */
+.shop-grid .shop-card:nth-child(5) { transition-delay: 0.6s; }
+
+/* 6番目のカードは0.75秒遅れて表示 */
+.shop-grid .shop-card:nth-child(6) { transition-delay: 0.75s; }
+
+/* ※店舗が7個以上になる場合は、(7)以降を0.15sずつ増やして追加してください */
+
+/* === 新デザイン：ハイライト（2カラム） === */
+#design-highlights {
+    max-width: 1200px;
+    margin: 0 auto 5rem;
+    padding: 0 2rem;
+}
+
+/* 2カラムの基本設定 */
+.highlight-2col {
+    display: flex;
+    align-items: center;
+    gap: 4rem; /* 画像とテキストの隙間 */
+    margin-bottom: 6rem; /* 下のコンテンツとの隙間 */
+}
+
+/* 偶数番目のコンテンツは、左右を逆（右に画像）にする */
+.highlight-2col:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* 画像エリア */
+.hl-img-box {
+    flex: 1; /* 半分の幅を持たせる */
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.hl-img-box img {
+    position: absolute;
+    top: -10%;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.1s linear; 
+    will-change: transform;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* 画像に薄い影をつけて上品に */
+    border-radius: 4px; /* 角をほんの少し丸くする（不要なら削除） */
+}
+
+/* テキストエリア */
+.hl-text-box {
+    flex: 1; /* 半分の幅を持たせる */
+    text-align: left;
+}
+
+.hl-title-2col {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+    border-bottom: 1px solid #ddd; /* 下線 */
+    padding-bottom: 10px;
+}
+
+.hl-desc-2col {
+    font-size: 1rem;
+    line-height: 2.2;
+    color: #555;
+}
+
+/* スマホ対応（画面が狭いときは縦並びにする） */
+@media (max-width: 768px) {
+    .highlight-2col,
+    .highlight-2col:nth-child(even) {
+        flex-direction: column; /* 縦並びにする */
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+    .hl-title-2col {
+        font-size: 1.5rem;
+    }
+}
